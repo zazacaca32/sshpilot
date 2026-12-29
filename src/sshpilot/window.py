@@ -269,6 +269,10 @@ class MainWindow(Adw.ApplicationWindow, WindowBroadcastMixin, WindowSessionMixin
 
     def __init__(self, *args, isolated: bool = False, **kwargs):
         super().__init__(*args, **kwargs)
+        if sys.platform == "win32":
+            from .platform.windows.window_input import install_resize_border
+
+            install_resize_border(self)
         # GTK4 binds F10 to the menubar on each window; the GTK3
         # gtk-menu-bar-accel setting no longer exists. Disable it here as well
         # as on Gtk.Application.window-added so F10 reaches htop/mc/vim even
