@@ -335,6 +335,10 @@ def encode_key(
         return prefix + b"\x1b"
 
     if ctrl:
+        # Russian layouts put Cyrillic es on the C key. Keep Ctrl+Shift+C
+        # available for copy and Ctrl+Alt for AltGr input.
+        if not shift and not alt and text in ("с", "С"):
+            return b"\x03"
         control = _control_character(name, text)
         if control is not None:
             return prefix + control
